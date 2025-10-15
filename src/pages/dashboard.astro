@@ -1,0 +1,126 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContextAlert from '../components/ContextAlert.astro';
+import Markdown from '../components/Markdown.astro';
+
+const explainer = `
+Welcome to your dashboard! This is your central hub for monitoring and managing your application.
+Here you can view key metrics, recent activity, and access important features.
+`;
+---
+
+<Layout title="Dashboard">
+    <ContextAlert class="mb-8" />
+    <h1 class="mb-10">Dashboard</h1>
+    <Markdown content={explainer} class="mb-12" />
+    
+    <!-- Metrics Grid -->
+    <div class="grid gap-6 mb-12 md:grid-cols-2 lg:grid-cols-4">
+        <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">Total Users</h3>
+            <p class="text-3xl font-bold text-white mt-2">1,234</p>
+            <p class="text-green-500 text-sm mt-1">+12% from last month</p>
+        </div>
+        
+        <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">Page Views</h3>
+            <p class="text-3xl font-bold text-white mt-2">45,678</p>
+            <p class="text-green-500 text-sm mt-1">+8% from last month</p>
+        </div>
+        
+        <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">Conversion Rate</h3>
+            <p class="text-3xl font-bold text-white mt-2">3.2%</p>
+            <p class="text-red-500 text-sm mt-1">-2% from last month</p>
+        </div>
+        
+        <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+            <h3 class="text-sm font-medium text-gray-400 uppercase tracking-wider">Revenue</h3>
+            <p class="text-3xl font-bold text-white mt-2">$12,345</p>
+            <p class="text-green-500 text-sm mt-1">+15% from last month</p>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="mb-12">
+        <h2 class="mb-6">Quick Actions</h2>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <a href="/blobs" class="p-6 bg-gray-800 rounded-lg border border-gray-700 hover:border-primary transition-colors">
+                <h3 class="text-lg font-semibold text-white mb-2">Manage Blobs</h3>
+                <p class="text-gray-400">Create and manage blob data</p>
+            </a>
+            
+            <a href="/image-cdn" class="p-6 bg-gray-800 rounded-lg border border-gray-700 hover:border-primary transition-colors">
+                <h3 class="text-lg font-semibold text-white mb-2">Image CDN</h3>
+                <p class="text-gray-400">Optimize and deliver images</p>
+            </a>
+            
+            <a href="/revalidation" class="p-6 bg-gray-800 rounded-lg border border-gray-700 hover:border-primary transition-colors">
+                <h3 class="text-lg font-semibold text-white mb-2">Cache Revalidation</h3>
+                <p class="text-gray-400">Manage cache and revalidation</p>
+            </a>
+        </div>
+    </div>
+    
+    <!-- Recent Activity -->
+    <div class="mb-12">
+        <h2 class="mb-6">Recent Activity</h2>
+        <div class="bg-gray-800 rounded-lg border border-gray-700">
+            <div class="p-6">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between py-3 border-b border-gray-700">
+                        <div>
+                            <p class="text-white font-medium">New user registration</p>
+                            <p class="text-gray-400 text-sm">john.doe@example.com</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">2 hours ago</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between py-3 border-b border-gray-700">
+                        <div>
+                            <p class="text-white font-medium">Blog post published</p>
+                            <p class="text-gray-400 text-sm">"Getting Started with Netlify"</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">4 hours ago</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between py-3 border-b border-gray-700">
+                        <div>
+                            <p class="text-white font-medium">Image uploaded</p>
+                            <p class="text-gray-400 text-sm">product-hero.jpg (2.3 MB)</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">6 hours ago</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between py-3">
+                        <div>
+                            <p class="text-white font-medium">Site deployed</p>
+                            <p class="text-gray-400 text-sm">Production build #42</p>
+                        </div>
+                        <span class="text-gray-400 text-sm">8 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Section (Placeholder) -->
+    <div class="mb-12">
+        <h2 class="mb-6">Analytics Overview</h2>
+        <div class="grid gap-6 lg:grid-cols-2">
+            <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-semibold text-white mb-4">Traffic Overview</h3>
+                <div class="h-48 flex items-center justify-center text-gray-400">
+                    <p>Chart placeholder - integrate with your analytics service</p>
+                </div>
+            </div>
+            
+            <div class="p-6 bg-gray-800 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-semibold text-white mb-4">Performance Metrics</h3>
+                <div class="h-48 flex items-center justify-center text-gray-400">
+                    <p>Chart placeholder - integrate with your monitoring service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</Layout>
